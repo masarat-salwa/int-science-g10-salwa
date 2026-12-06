@@ -77,7 +77,7 @@
       <h2 class="h2 rv">تأكد من <span class="acc">فهمك</span></h2>
       <p class="lead rv">اضغط <b>+</b> لفتح السؤال، ثم اختر إجابتك لتتحقّق منها فوراً. الخيارات تُبعثر في كل مرة.</p>
       <div class="c1-qa" data-qa="${code}"></div>
-      <p class="endnote">صفحات الدرس في الكتاب: <a href="#book/${pdfA}">ص ${pA}</a> ← <a href="#book/${pdfB}">ص ${pB}</a> · <a href="#lessons?u=chem1">العودة إلى دروس الكيمياء</a> · إعداد: أ. بروج م. شعيب</p>`);
+      <p class="endnote">صفحات الدرس في الكتاب: <a href="#book/${pdfA}">ص ${pA}</a> ← <a href="#book/${pdfB}">ص ${pB}</a> · <a href="#lessons?u=chem1">العودة إلى دروس الكيمياء</a> · إعداد: أ. بروج م. شعيب — مديرة المدرسة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></p>`);
   }
   const reveal=(btn,html)=>`<div class="c1-rev"><button type="button" class="c1-btn ghost" data-rev>${btn||"اكشف الحل"}</button><div class="ans">${html}</div></div>`;
 
@@ -873,7 +873,7 @@
       <div class="c1-rq" data-rq="${i}"></div>`)).join("")}
     ${sec("band-dark",`<div class="c1-final rv" id="c1Final"><h2 class="h2">نتيجتك <span class="acc" id="c1Pct">0%</span></h2><p class="lead">أكمل الإجابة عن كل الأسئلة، ثم راجع الدروس التي أخطأت في أسئلتها.</p>
       <div class="c1-links">${[["c11","(1-1) علم الكيمياء"],["c12","(1-2) تطور النماذج الذرية"],["c13","(1-3) أعداد الكَم"],["c14","(1-4) قواعد الترتيب الإلكتروني"],["c15","(1-5) تطبيقات"],["c21","(2-1) تطوّر الجدول الدوري"],["c22","(2-2) الميول الدورية"]].map(([id,t])=>`<a href="#lessons/${id}">${t}</a>`).join("")}</div>
-      <p class="endnote">صفحات التقويم في الكتاب: <a href="#book/134">ص 133</a> ← <a href="#book/139">ص 138</a> · إعداد: أ. بروج م. شعيب</p></div>`)}`;
+      <p class="endnote">صفحات التقويم في الكتاب: <a href="#book/134">ص 133</a> ← <a href="#book/139">ص 138</a> · إعداد: أ. بروج م. شعيب — مديرة المدرسة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></p></div>`)}`;
   }
   const PAGES = {c11:L11,c12:L12,c13:L13,c14:L14,c15:L15,c21:L21,c22:L22,c1rev:LREV};
 
