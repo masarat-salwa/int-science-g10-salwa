@@ -62,7 +62,7 @@ const band = (cls,inner,id)=>`<section class="band ${cls}"${id?` id="${id}"`:""}
 const hcards = (id,cards,hint)=>`<div class="hrow-wrap"><div class="hrow" id="${id}" tabindex="0" aria-label="بطاقات أفقية">${cards.join("")}</div>
   <div class="hnav"><button type="button" data-row="${id}" data-d="1" aria-label="السابق">›</button><span class="hint">${hint||""}</span><button type="button" data-row="${id}" data-d="-1" aria-label="التالي">‹</button></div></div>`;
 const hcard = (h3,body,extra)=>`<article class="hcard c2-hcard">${extra||""}<div class="b"><h3>${h3}</h3>${body}</div></article>`;
-const credit = (pg)=>`<p class="endnote">${pg} · <span class="c2-cred">إعداد: أ. بروج م. شعيب — مديرة المدرسة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></span></p>`;
+const credit = (pg)=>`<p class="endnote">${pg} · <span class="c2-cred">إعداد: أ. بروج م. شعيب · مديرة المدرسة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></span></p>`;
 
 /* ---------- تعليقات توضيحية بخطوط إرشاد فوق صورة الكتاب ---------- */
 /* items: {x,y: الهدف %، lx,ly: موضع التسمية/الرقم %، t: نص}. opts.chips: تسميات نصية على الشاشات العريضة، وإلا أرقام + مفتاح */
