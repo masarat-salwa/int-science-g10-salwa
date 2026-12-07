@@ -90,7 +90,6 @@ const SCISims = (() => {
       $("#rv").textContent="v = "+s.v.toFixed(1)+" m/s";
       $("#rx").textContent=(mode==="fall"?"Δy = ":"Δx = ")+s.s.toFixed(2)+" m";
       $("#rt").textContent="t = "+t.toFixed(2)+" s";
-      // أقصى إزاحة خلال المدة (قد يرجع الجسم إذا كان التسارع سالباً)
       let mx=0.01, mn=0; for(let k=0;k<=40;k++){ const q=stateAt(tEnd*k/40).s; mx=Math.max(mx,q); mn=Math.min(mn,q); }
       if(mode==="cart"){
         const span=mx-mn||1;
@@ -123,13 +122,13 @@ const SCISims = (() => {
 
   /* ===== بناء الترتيب الإلكتروني ===== */
   function atomSim(){
-    shell("اختر عنصراً من الشريط، وراقب امتلاء الأغلفة والأفلاك وفق مبدأ أوفباو وقاعدة باولي وقاعدة هوند.", "", "assets/art/lab-sunny.jpg");
+    shell("اختر عنصراً من الشريط، وراقب امتلاء المستويات وتحت المستويات وفق مبدأ أوفباو وقاعدة مادلنج.", "", "assets/art/lab-sunny.jpg");
     const st=$("#stage"); st.classList.add("dim");
     const tray=document.createElement("div"); tray.className="atom-ui";
     tray.innerHTML = `<div class="el-tray" id="elTray">${SCI.elements.map(e=>`<button type="button" data-z="${e.z}">${e.sym}<small>${e.z}</small></button>`).join("")}</div>`;
     st.appendChild(tray);
     $("#dock").innerHTML = `<div class="cfg-line ltr" id="cfgLine"></div><div class="orb-boxes ltr" id="orbs"></div>
-      <p class="atom-hint">أوفباو: نملأ الأفلاك الأقل طاقة أولاً · باولي: إلكترونان فقط في الفلك بغزلين متعاكسين ↑↓ · هوند: نوزّع الإلكترونات فرادى ثم نزاوجها.</p>`;
+      <p class="atom-hint">أوفباو ومادلنج: تُملأ المستويات الأقل طاقة أولاً · كل فلك يتسع لإلكترونين كحد أقصى (توزيع الأسهم داخل المربعات عرض إثرائي).</p>`;
     const SUB=[["1s",2],["2s",2],["2p",6],["3s",2],["3p",6],["4s",2]];
     let cur=SCI.elements.find(e=>e.sym==="Na")||SCI.elements[0];
     function fill(z){ let left=z; return SUB.map(([n,c])=>{ const k=Math.min(c,left); left-=k; return [n,c,k]; }); }
@@ -137,7 +136,7 @@ const SCISims = (() => {
       const layer=$("#layer"); layer.innerHTML="";
       const svg=$("#simSvg"); svg.innerHTML="";
       const shells=[0,0,0,0]; fill(cur.z).forEach(([n,c,k])=>{ shells[+n[0]-1]+=k; });
-      const R=[13,21,29,37];               // نصف القطر بنسبة من ارتفاع المسرح
+      const R=[13,21,29,37];
       const cx=50, cy=52;
       shells.forEach((n,i)=>{ if(!n) return;
         const c=document.createElementNS("http://www.w3.org/2000/svg","ellipse");
@@ -174,8 +173,8 @@ const SCISims = (() => {
 
   /* ===== تكوين الرابطة ===== */
   function bondSim(){
-    shell("اختر نوع الرابطة ثم اضغط «كوّن الرابطة» لتشاهد انتقال الإلكترون أو مشاركة زوج الإلكترونات.",
-      `<div class="mode-tabs"><button type="button" class="on" data-m="ionic">أيونية: Na + Cl</button><button type="button" data-m="h2">تساهمية: H₂</button><button type="button" data-m="h2o">تساهمية: H₂O</button></div>`,
+    shell("اختر نوع الرابطة ثم اضغط «كوّن الرابطة» لتشاهد انتقال الإلكترون أو مشاركة أزواج الإلكترونات.",
+      `<div class="mode-tabs"><button type="button" class="on" data-m="ionic">أيونية: Na + Cl</button><button type="button" data-m="h2">تساهمية أحادية: H₂</button><button type="button" data-m="o2">تساهمية ثنائية: O₂</button></div>`,
       "assets/art/bg-lab.jpg");
     $("#stage").classList.add("dim");
     $("#dock").innerHTML = `<button type="button" class="btn-go" id="run">كوّن الرابطة</button><button type="button" class="btn ghost" id="reset">إعادة</button>
@@ -194,8 +193,9 @@ const SCISims = (() => {
         S.a=atom("sph-white",36,50,18,"H"); S.b=atom("sph-white",64,50,18,"H");
         S.e1=elec(36+6,50); S.e2=elec(64-6,50);
       } else {
-        S.o=atom("sph-red",50,42,22,"O"); S.h1=atom("sph-white",30,66,14,"H"); S.h2=atom("sph-white",70,66,14,"H");
-        S.e1=elec(36,62); S.e2=elec(64,62);
+        S.a=atom("sph-red",35,50,20,"O"); S.b=atom("sph-red",65,50,20,"O");
+        S.e1=elec(35+6.5,46); S.e2=elec(35+6.5,54);
+        S.e3=elec(65-6.5,46); S.e4=elec(65-6.5,54);
       }
     }
     const mv=(d,x,y,ms)=>{ d.style.transition=`left ${ms}ms ease-in-out, top ${ms}ms ease-in-out`; d.at(x,y); };
@@ -214,16 +214,18 @@ const SCISims = (() => {
         mv(S.a,42,50+9,900); mv(S.b,58,50+9,900); mv(S.e1,50,47.5+1.6,900); mv(S.e2,50,52.5+1.6,900);
         setTimeout(()=>{ $("#simNote").textContent="تشاركت ذرتا الهيدروجين زوجاً من الإلكترونات فتكوّنت رابطة تساهمية أحادية H–H، وأصبح لكل ذرة ترتيب يشبه الهيليوم."; },950);
       } else {
-        mv(S.h1,37,61+7,900); mv(S.h2,63,61+7,900); mv(S.e1,42.5,54+1.6,900); mv(S.e2,57.5,54+1.6,900);
-        setTimeout(()=>{ $("#simNote").textContent="تشارك الأكسجين زوجاً من الإلكترونات مع كل ذرة هيدروجين: رابطتان تساهميتان، والجزيء منحنٍ بزاوية ≈ 104.5°."; },950);
+        mv(S.a,42,50+10,900); mv(S.b,58,50+10,900);
+        mv(S.e1,48.5,46+1.6,900); mv(S.e2,48.5,54+1.6,900);
+        mv(S.e3,51.5,46+1.6,900); mv(S.e4,51.5,54+1.6,900);
+        setTimeout(()=>{ $("#simNote").textContent="تشاركت ذرتا الأكسجين بزوجين من الإلكترونات فتكوّنت رابطة تساهمية ثنائية O=O، ووصلت كل ذرة إلى حالة الاستقرار (2,8)."; },950);
       }
     };
     $("#reset").onclick=()=>{ busy=false; build(); requestAnimationFrame(()=>SCIApp.showPointer($("#run"),"down")); };
     document.querySelectorAll(".mode-tabs button").forEach(b=>b.onclick=()=>{
       document.querySelectorAll(".mode-tabs button").forEach(x=>x.classList.toggle("on",x===b));
       mode=b.dataset.m; busy=false; build();
-      $("#eqLine").textContent = mode==="ionic" ? "Na → Na⁺ + e⁻    ،    Cl + e⁻ → Cl⁻" : mode==="h2" ? "H· + ·H → H : H  (H–H)" : "H–O–H    زاوية ≈ 104.5°";
-      $("#simNote").textContent = mode==="ionic" ? "اضغط «كوّن الرابطة» لينتقل الإلكترون من الصوديوم إلى الكلور." : "اضغط «كوّن الرابطة» لتشاهد مشاركة زوج الإلكترونات.";
+      $("#eqLine").textContent = mode==="ionic" ? "Na → Na⁺ + e⁻    ،    Cl + e⁻ → Cl⁻" : mode==="h2" ? "H· + ·H → H–H (أحادية)" : ":Ö: + :Ö: → :Ö=Ö: (ثنائية)";
+      $("#simNote").textContent = mode==="ionic" ? "اضغط «كوّن الرابطة» لينتقل الإلكترون من الصوديوم إلى الكلور." : "اضغط «كوّن الرابطة» لتشاهد مشاركة أزواج الإلكترونات.";
       requestAnimationFrame(()=>SCIApp.showPointer($("#run"),"down"));
     });
     build();

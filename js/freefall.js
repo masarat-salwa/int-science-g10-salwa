@@ -29,7 +29,7 @@
             <ul>
               <li>التسارع في مجال الجاذبية الأرضية</li>
               <li>خصائص حركة السقوط الحُر</li>
-              <li>معادلات السقوط الحُر</li>
+              <li>معادلات السقوط الحُر والمقذوف الرأسي</li>
             </ul>
           </div>
           <div class="chips">
@@ -136,6 +136,33 @@
           </div>
           <div class="co co-imp rv"><span class="tag">مهم</span>
             <p>عند قذف جسم رأسياً إلى أعلى ثم سقوطه سقوطاً حُراً، يكون مقدار سرعته أثناء الصعود <mark>مساوياً</mark> لمقدار سرعته عند النقطة نفسها أثناء الهبوط.</p></div>
+        </div>
+      </div>
+    </div></section>
+
+    <!-- 5.5) المقذوف الرأسي وزمن التحليق -->
+    <section class="band band-cream" style="padding-top:0"><div class="in">
+      <div class="kick">من الكتاب · ص 69–71</div>
+      <h2 class="h2 rv">المقذوف الرأسي <span class="acc">وزمن التحليق</span></h2>
+      <div class="cols" style="align-items:start">
+        <div>
+          <div class="co co-imp rv"><span class="tag">القذف لأعلى</span>
+            <p>عند قذف جسم رأسياً لأعلى عكس اتجاه الجاذبية، ينطلق بسرعة ابتدائية <span class="ltr">v₀</span> تتناقص تدريجياً بتأثير تسارع سالب <span class="ltr"><strong>g = −9.8 m/s²</strong></span> حتى تصل سرعته إلى <strong>الصفر</strong> عند أقصى ارتفاع.</p>
+          </div>
+          <div class="co co-law rv"><span class="tag">زمن التحليق</span>
+            <div class="eq">زمن الصعود = زمن النزول</div>
+            <div class="eq">زمن التحليق = 2 × زمن الصعود</div>
+            <p>وهو الزمن الكلي الذي يستغرقه الجسم المقذوف في الهواء قبل أن يعود إلى نفس المستوى الذي قُذف منه.</p>
+          </div>
+        </div>
+        <div class="co co-ex rv"><span class="tag">مثال محلول · ص 71</span>
+          <p>قُذف جسم رأسياً نحو الأعلى بسرعة ابتدائية <span class="ltr">29.4 m/s</span> (بإهمال مقاومة الهواء). احسب: (1) أقصى إزاحة رأسية، (2) زمن النزول من أقصى ارتفاع، (3) زمن التحليق.</p>
+          <span class="step">1) أقصى ارتفاع (v = 0 ، g = −9.8 m/s²)</span>
+          <div class="sol">0² = (29.4)² + 2 × (−9.8) × Δy  →  Δy = 44.1 m</div>
+          <span class="step">2) زمن النزول (v₀ = 0 ، g = 9.8 m/s²)</span>
+          <div class="sol">29.4 = 0 + 9.8 × t  →  t = 3 s</div>
+          <span class="step">3) زمن التحليق</span>
+          <div class="sol">t_total = 2 × 3 = <mark>6 s</mark></div>
         </div>
       </div>
     </div></section>
@@ -257,6 +284,18 @@
     items.push({tag:"حلّ المسألة", q:"أُسقطت كرة من السكون من أعلى برج، فوصلت إلى الأرض بعد 3 s. احسب ارتفاع البرج.",
       render(p){ p.innerHTML = `<p><strong>المعطيات:</strong> <span class="ltr">v₀ = 0 ، t = 3 s ، g = 9.8 m/s²</span></p>
         <div class="ans show" style="display:block"><div class="eqs">Δy = ½ g t²</div><div class="eqs">Δy = ½ × 9.8 × 3² = 44.1 m</div><p>ارتفاع البرج يساوي تقريباً <mark>44.1 m</mark>.</p></div>`; }});
+    // 5) المقذوف الرأسي وزمن التحليق
+    items.push({tag:"المقذوف الرأسي", q:"قُذفت كرة رأسياً لأعلى فاستغرقت 2.5 s للوصول إلى أقصى ارتفاع. كم يكون زمن تحليقها الكلي حتى تعود لنقطة الإطلاق؟",
+      render(p){
+        const opts = shuffle([{t:"5.0 s",ok:true},{t:"2.5 s",ok:false},{t:"1.25 s",ok:false},{t:"9.8 s",ok:false}]);
+        p.innerHTML = `<div class="choices">${opts.map((o,i)=>`<button type="button" data-i="${i}">${o.t}</button>`).join("")}</div>
+          <div class="ans"><div class="eqs">زمن التحليق = 2 × زمن الصعود = 2 × 2.5 = 5.0 s</div></div>`;
+        const ans=p.querySelector(".ans");
+        p.querySelectorAll(".choices button").forEach(b=>b.onclick=()=>{
+          const o=opts[+b.dataset.i]; b.classList.add(o.ok?"ok":"bad");
+          p.querySelectorAll(".choices button").forEach(x=>{ if(opts[+x.dataset.i].ok) x.classList.add("ok"); }); ans.classList.add("show");
+        });
+      }});
     items.forEach((it,k)=>{
       const d=document.createElement("div"); d.className="qa rv";
       d.innerHTML=`<button class="qa-h" type="button" aria-expanded="false" aria-controls="qa${k}"><span class="qa-tag">${it.tag}</span><span class="qa-q">${it.q}</span><span class="qa-plus" aria-hidden="true">+</span></button><div class="qa-p" id="qa${k}"></div>`;
@@ -349,7 +388,7 @@
       const p=pAt();
       const tp=clamp((p-P_START)/(P_END-P_START),0,1);
       const t=tp*T;
-      const sp=clamp((p-0.78)/0.16,0,1);                 // مرحلة مخطط الحركة
+      const sp=clamp((p-0.78)/0.16,0,1);
       const key=Math.round(p*2000)+"|"+W+"|"+H;
       if(key===lastKey) return; lastKey=key;
       const cy=yAt(t), rot=reduce?0:(-7+ (t/T)*16);
@@ -371,7 +410,6 @@
       if(L.narrow) hud.style.opacity = (1-sp).toFixed(2);
       else hud.style.opacity = 1;
       slider.value = Math.round(tp*1000);
-      // شريط التقدّم العام
       const maxS=app.scrollHeight-app.clientHeight;
       bar.style.width = (maxS>0? app.scrollTop/maxS*100:0).toFixed(1)+"%";
     }
@@ -417,7 +455,6 @@
     } else { root.querySelectorAll(".rv").forEach(n=>n.classList.add("on")); }
 
     off=()=>{ app.removeEventListener("scroll",onScroll); window.removeEventListener("resize",onResize); stopAnim(); off=null; };
-    // نبدأ بعد تحميل الخطوط لأن ارتفاع HUD يؤثر على التخطيط
     layout(); render();
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ layout(); render(); });
     root.querySelectorAll("img").forEach(im=>{ if(!im.complete) im.addEventListener("load",()=>{ layout(); render(); },{once:true}); });
