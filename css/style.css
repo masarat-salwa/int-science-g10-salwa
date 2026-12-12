@@ -387,3 +387,9 @@ body.board .caption,.body.board .card b{font-size:22px}
   .map-stage{max-width:520px}
   .choices label,.choices .ltr{font-size:15px}
 }
+
+/* Phone footer wrap fix (2026-12): prevent horizontal overflow */
+@media (max-width:900px){
+  .site-footer.slimfoot{flex-wrap:wrap;white-space:normal;padding:6px 8px;row-gap:4px;max-width:100%;box-sizing:border-box}
+  .site-footer.slimfoot span{min-width:0;overflow-wrap:anywhere}
+}
