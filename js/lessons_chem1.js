@@ -258,11 +258,11 @@
       chips:[{v:4,l:"أعداد كم تصف حالة الإلكترون"},{v:7,l:"مستويات طاقة رئيسية معروفة حتى الآن"}]})}
 
     <section class="band band-imm" id="c1Start"><img class="bg" src="${A}c13_school.jpg" alt="" loading="lazy"><div class="in">
-      ${head("فكرة الدرس · ص 98",`عنوانك في المدرسة… <span class="acc">وعنوان الإلكترون</span>`,"بالطبع لن يكون الوصف «في المدرسة» دقيقاً. ستقول: في المدرسة، في الطابق الثاني، في الصف العاشر، في المقعد الثالث… وكلما أردت تحديد الموقع بدقة احتجت إلى معلومات أكثر.")}
+      ${head("فكرة الدرس · ص 98",`عنوانك في المدرسة… <span class="acc">وعنوان الإلكترون</span>`,"بالطبع لن يكون الوصف «في المدرسة» دقيقاً. ستقول: في المدرسة، في الطابق الثاني، في قاعة الدرس، في المقعد الثالث… وكلما أردت تحديد الموقع بدقة احتجت إلى معلومات أكثر.")}
       <div class="c1-addr rv" id="c13Addr">
         <div class="c1-arow"><span class="c1-ak">المدرسة</span><i aria-hidden="true">←</i><span class="c1-av"><b>الذرة</b><em>المكان العام</em></span></div>
         <div class="c1-arow"><span class="c1-ak">الطابق الثاني</span><i aria-hidden="true">←</i><span class="c1-av"><b>مستوى الطاقة الرئيسي</b><em>يحدّده عدد الكم الرئيسي ${L("n")}</em></span></div>
-        <div class="c1-arow"><span class="c1-ak">الصف العاشر</span><i aria-hidden="true">←</i><span class="c1-av"><b>تحت مستوى الطاقة</b><em>يحدّده عدد الكم الزاوي ${ell}: ${L("s, p, d, f")}</em></span></div>
+        <div class="c1-arow"><span class="c1-ak">قاعة الدرس</span><i aria-hidden="true">←</i><span class="c1-av"><b>تحت مستوى الطاقة</b><em>يحدّده عدد الكم الزاوي ${ell}: ${L("s, p, d, f")}</em></span></div>
         <div class="c1-arow"><span class="c1-ak">المقعد الثالث</span><i aria-hidden="true">←</i><span class="c1-av"><b>الفلك الذري</b><em>منطقة يزداد فيها احتمال وجود الإلكترون</em></span></div>
       </div>
       <div class="c1-ctl"><button type="button" class="play" id="c13AddrPlay">شغّل</button><span class="c1-hint light">من العام إلى الدقيق: كل معلومة تضيّق مكان البحث.</span></div>

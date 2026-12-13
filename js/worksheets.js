@@ -132,7 +132,7 @@ const SCIWorksheets = (() => {
   }
   function copyHTML(w, cp){
     return `<article class="ws-copy" data-copy="${cp}">
-      <header class="ws-head2"><img src="assets/img/logo.png" alt="الشعار"><div class="wst"><b>ورقة عمل: ${w.title}</b><small>العلوم المتكاملة SC101 · الصف العاشر · ${uname(w.unit)} · صفحة الكتاب ${w.page}</small></div>
+      <header class="ws-head2"><img src="assets/img/logo.png" alt="الشعار"><div class="wst"><b>ورقة عمل: ${w.title}</b><small>العلوم المتكاملة SC101 · مرحلة تأسيسية مشتركة · ${uname(w.unit)} · صفحة الكتاب ${w.page}</small></div>
         <div class="ws-fields"><span>الاسم: <i></i></span><span>الصف: <i class="s"></i></span><span>التاريخ: <i class="s"></i></span></div></header>
       ${sectionsHTML(w, cp)}
       <footer class="ws-foot">${SCI.credit}</footer>
