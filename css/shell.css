@@ -266,3 +266,6 @@ body.board .ws-copy{font-size:17px}
   .lesson-art img{position:absolute;inset:0;width:100%;height:100%}
   .lesson-art img[src*="assets/thumbs/"]{object-fit:contain!important;background:#fff}
 }
+
+.site-footer.slimfoot{flex-wrap:wrap!important;height:auto!important}
+.site-footer.slimfoot .salwa-disclaimer{flex:0 0 100%}

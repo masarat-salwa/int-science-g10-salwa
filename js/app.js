@@ -119,7 +119,7 @@
         <div class="actions">${SCI.units.map(u=>`<a class="btn ${u.id==="chem1"?"violet":u.id==="chem2"?"orange":""} ${uid===u.id?"":"ghost"}" href="#lessons?u=${u.id}">${u.num} ${u.short}</a>`).join("")}
           <a class="btn ${uid?"ghost":""}" href="#lessons">الكل</a></div>
         ${units.map(u=>`<section class="unit-block ${u.cls}">
-          <header class="unit-head"><span class="un">${u.num}</span><div><small>${u.subject}</small><h2>${u.title}</h2></div><a class="btn ghost sm" href="#book/${u.pdf}">افتتاحية الوحدة في الكتاب</a></header>
+          <header class="unit-head"><span class="un">${u.num}</span><div><small>${u.subject}</small><h2>${u.title}</h2></div><a class="btn ghost sm" href="#book/${u.pdf}">افتتاحية الوحدة في الكتاب</a>${(u.opens||[]).map(o=>`<a class="btn ghost sm" href="#book/${o[0]}">${o[1]}</a>`).join("")}</header>
           <div class="grid-cards lessons-grid">
           ${byBook().filter(l=>l.unit===u.id).map(l=>`<a class="card lcard${l.assess?" assess":""}" href="#lessons/${l.id}">
             <img class="thumb" src="${imgPath(l.thumb)}" alt="" loading="lazy">
