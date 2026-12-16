@@ -1,4 +1,4 @@
-const CACHE='int-science-sc101-v4';
+const CACHE='int-science-sc101-v5';
 const CORE=['privacy.html', 'privacy.js', 'plan.html', './', 'assets/img/logo.png', 'css/fonts.css', 'css/freefall.css', 'css/lessons_chem1.css', 'css/lessons_chem2.css', 'css/lessons_phys.css', 'css/shell.css', 'css/style.css', 'fonts/Cairo.ttf', 'fonts/Changa.ttf', 'fonts/Tajawal-Bold.ttf', 'fonts/Tajawal-Medium.ttf', 'fonts/Tajawal-Regular.ttf', 'index.html', 'js/app.js', 'js/data.js', 'js/freefall.js', 'js/games.js', 'js/lab_sprites.js', 'js/labs.js', 'js/lessons_chem1.js', 'js/lessons_chem2.js', 'js/lessons_phys.js', 'js/mobile-foot.js', 'js/registry.js', 'js/sims.js', 'js/worksheets.js'];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
