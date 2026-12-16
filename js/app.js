@@ -10,7 +10,8 @@
     {hash:"#games", label:"الألعاب"},
     {hash:"#worksheets", label:"أوراق العمل"},
     {hash:"#maps", label:"الخرائط الذهنية"},
-    {hash:"#book", label:"الكتاب"}
+    {hash:"#book", label:"الكتاب"},
+    {hash:"plan.html", label:"خطة المنهج"}
   ];
 
   function pointerSVG(){
